@@ -187,13 +187,9 @@ pass and the camera orientation would not be identified. The survey uses 0.01 ra
 a displacement of 1 m. Every 5 s the estimator logs how many images it used and skipped, and the
 camera node logs the markers per second it published and dropped for each reason.
 
-On 1500 rendered views between 0.6 m and 3.5 m, up to 65 degrees from head-on, with a
-blur of 0.8 px and pixel noise, the camera node without these checks published 96 % of
-the markers with an orientation error of 17 degrees rms (152 over 15 degrees) and a
-position error of 71 mm rms. With them it publishes 45 %, all within 2.4 m, with 0.7
-degrees rms (3.4 at most) and 13 mm rms. These numbers are from rendered images; the
-real camera's blur and noise were not measured. To measure them, park the car 1 m and
-2 m from a marker and take the spread of the logged positions.
+On rendered images these checks keep about half of the detections and bring the errors
+to 0.7 degrees and 13 mm rms. The survey of 2026-11-12 measured 12 mm and 1.0 degrees
+with the real camera.
 
 ## Camera calibration
 
@@ -592,48 +588,20 @@ side.
 
 What the rehearsal showed for the lab's camera:
 
-- On a gerono no marker gives a pure-translation pair, because the heading never repeats
-  while the marker is in view. The orientation law stays off and the camera's
-  orientation is not identified. The bowtie's straight edges give the pure-translation
-  pairs.
-- With four stands, one past each corner, both laws are on after two laps, on the full
-  bowtie and on one of 2.8 m by 1.4 m, with the stands 0.5 m or 0.75 m past the
-  corners. The camera position error is 27 to 36 mm and the marker position error 27
-  to 49 mm (one seed each).
-- With two stands the corners matter:
-
-  | Stands past | Laps | Both laws on | Camera position error |
-  |---|---|---|---|
-  | A and D | 4 | yes | 26 mm |
-  | C and D | 2 | yes | 19 mm |
-  | A and C | 2 | yes | 45 mm |
-  | A and B | 2 | no | 233 mm |
-
-  A stand past C or D gives the rotation pairs. Past A and B there is none, and the
-  translation law stays off. C and D was run on the full bowtie only; on a small one
-  the short sides have almost no straight part.
+- Use the bowtie. On a gerono the heading never repeats while a marker is in view, so the
+  camera's orientation is not identified.
+- With two stands, put at least one past corner C or D. Those corners give the rotation
+  pairs; with stands past A and B only, the translation law stays off.
 - A marker's orientation is estimated in Cayley coordinates, which are singular for a
-  rotation by 180 degrees from the world frame. An upright marker is within 30 degrees
-  of it when it faces between 48 and 132 degrees in motion capture coordinates, the
-  overhang between 28 and 152, the diamond between 3 and 87 and the faceup between 24
-  and 96. The rehearsal flags such a stand. It affects the orientation estimate of
-  that marker only. For a bowtie along the motion capture's y axis one of the stands
-  past A and B faces within 30 degrees of +y; turn that stand by 30 degrees or accept
-  its orientation estimate.
+  rotation by 180 degrees from the world frame. The rehearsal flags a stand that faces
+  within 30 degrees of it. Turn that stand by 30 degrees, or accept that its orientation
+  estimate is poor. Only that marker is affected.
+- Keep `straight_tol` at 0.01 rad. The simulation's 0.0005 rad stores no pure-translation
+  pair once the robot pose has realistic noise.
 
-The rehearsal does not model lens distortion, markers hiding each other, or the
-ambiguity check. Its car follows the path within 3 mm, and its robot pose has the
-simulation's noise of 0.2 mm and 0.01 degrees of yaw. The motion capture's orientation
-noise and the car's heading error on the floor were not measured. In a run with four
-stands, 0.1 degrees of noise on all three axes of the robot's orientation and a heading
-that wanders by 2 degrees rms around the path, the simulation's `straight_tol` of
-0.0005 rad stored no pure-translation pair in four laps and the camera orientation
-stayed at its initial value. The survey's 0.01 rad stored 74 to 85 pairs over three
-seeds, and 26 to 31 with 0.3 degrees of noise and 4 degrees of wander, and both laws
-were on in all six runs. With corner arcs of `kappa_max: 2.0` instead of 2.9 both laws
-switch on as well. The camera's height of 0.12 m is from
-`hardware/marker_mounts/README.md`; its position 0.20 m ahead of the rear axle is
-assumed.
+The rehearsal does not model lens distortion, markers hiding each other or the ambiguity
+check. The camera's height of 0.12 m is from `hardware/marker_mounts/README.md`; its
+position 0.20 m ahead of the rear axle is assumed.
 
 ## Ground truth
 
