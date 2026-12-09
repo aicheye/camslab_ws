@@ -2,8 +2,6 @@
 
 Run trajectory-tracking experiments with the lab's Yahboom ROSMASTER R2 cars in Gazebo. Choose a path, inspect it in RViz and the web UI, and export each run as a CSV. Use the same controller on the real cars.
 
-The documentation also covers the fiducial survey with a camera on a real car.
-
 ## Choose a setup
 
 Choose **host install** on Ubuntu 22.04 with ROS 2 already installed. Choose

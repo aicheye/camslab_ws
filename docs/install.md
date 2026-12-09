@@ -1,13 +1,11 @@
 # Install
 
-Requires Ubuntu 22.04 and ROS 2 Humble.
-
-Choose one setup below. Use the host install for development. Use Docker to keep the ROS
-and Gazebo dependencies inside a container.
+Requires Ubuntu 22.04 and ROS 2 Humble. Use the host install for development, or Docker
+to keep ROS and Gazebo in a container.
 
 ## Host install
 
-1. Install ROS 2 Humble Desktop using the [ROS 2 install guide](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html).
+1. Install ROS 2 Humble Desktop ([guide](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)).
 2. Install the build tools:
 
    ```bash
@@ -16,8 +14,8 @@ and Gazebo dependencies inside a container.
    rosdep update
    ```
 
-   Ignore the `rosdep init` error when it reports that rosdep is already initialized.
-3. Clone the repository and install its dependencies:
+   Ignore a `rosdep init` error saying it is already initialized.
+3. Clone and install dependencies:
 
    ```bash
    cd ~
@@ -27,46 +25,42 @@ and Gazebo dependencies inside a container.
    rosdep install --from-paths . --ignore-src -y
    ```
 
-4. Build:
+4. Build, and again after pulling changes:
 
    ```bash
    colcon build --symlink-install
    ```
 
-After pulling changes, repeat step 4.
-
 ```{tip}
-Add `source /opt/ros/humble/setup.bash` to `~/.bashrc` to source ROS automatically in new
-terminals. In zsh, source the `setup.zsh` files instead: the `.bash` ones fail with
-`no such file or directory: .../local_setup.sh`.
+Add `source /opt/ros/humble/setup.bash` to `~/.bashrc`. In zsh, source the `setup.zsh`
+files; the `.bash` ones fail with `no such file or directory: .../local_setup.sh`.
 ```
 
-Verify the build before launching:
+Verify the build:
 
 ```bash
 source install/setup.bash
 ros2 pkg prefix camslab
 ```
 
-Confirm that the command prints a path containing `install/camslab`. If it does not,
-rebuild from the repository root and source `install/setup.bash` again.
+It must print a path containing `install/camslab`.
 
 ## Docker
 
-Install Docker and grant the current user permission to run it. From the repository root:
+Install Docker and allow your user to run it. From the repository root:
 
 ```bash
 docker compose -f docker/compose.yaml build
 docker compose -f docker/compose.yaml run --rm ros
 ```
 
-Inside the container, build and source the workspace once:
+In the container:
 
 ```bash
 colcon build --symlink-install
 source install/setup.bash
 ```
 
-Keep that shell open while running the simulator ({doc}`running`). Repeat the build after
-changing a `package.xml`, a `setup.py`, or a Python package dependency. Rebuild the
-image after changing the Dockerfile or adding a system dependency.
+Run the simulator from that shell ({doc}`running`). Rebuild the workspace after changing
+a `package.xml`, `setup.py` or Python dependency, and the image after changing the
+Dockerfile or system dependencies.
