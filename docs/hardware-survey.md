@@ -34,7 +34,7 @@ room, from the car's motion capture pose. You drive the car by hand past the mar
    The wheels turn forward. After Ctrl-C they stop within 0.5 s.
 
 If the camera has no calibration in `config/cameras/`, run
-`ros2 run camslab car calibrate --name <model>_640x480` with the lab's AprilGrid board,
+`ros2 run camslab car calibrate --name <model>_640x480` with the Robohub AprilGrid board,
 move the board around the whole image, near and far, flat and tilted, and accept a
 reprojection error below 0.5 px. Commit the file it writes.
 
