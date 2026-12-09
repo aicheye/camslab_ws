@@ -44,12 +44,12 @@
     <text x="545" y="183" font-size="12" fill="#5b6876">camera mount, marker poses</text>
     <text x="545" y="284" font-weight="bold">vrpn_mocap</text>
     <text x="545" y="303" font-size="12" fill="#5b6876">motion capture client</text>
-    <text x="545" y="404" font-weight="bold">Controller</text>
-    <text x="545" y="423" font-size="12" fill="#5b6876">path, safe area, limits</text>
+    <text x="545" y="404" font-weight="bold">car teleop</text>
+    <text x="545" y="423" font-size="12" fill="#5b6876">keyboard, safe area, limits</text>
     <text x="775" y="164" font-weight="bold">RViz and web UI</text>
     <text x="775" y="183" font-size="12" fill="#5b6876">estimate, radii, preview</text>
     <text x="775" y="404" font-weight="bold">Web UI</text>
-    <text x="775" y="423" font-size="12" fill="#5b6876">Start, Stop, path, safe area</text>
+    <text x="775" y="423" font-size="12" fill="#5b6876">safe area, image pairs</text>
     <text x="970" y="284" font-weight="bold">Motion</text>
     <text x="970" y="303" font-weight="bold">capture</text>
   </g>
