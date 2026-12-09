@@ -61,6 +61,6 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Run the simulator from that shell ({doc}`running`). Rebuild the workspace after changing
+Run the simulator from that shell ({doc}`simulator`). Rebuild the workspace after changing
 a `package.xml`, `setup.py` or Python dependency, and the image after changing the
 Dockerfile or system dependencies.
